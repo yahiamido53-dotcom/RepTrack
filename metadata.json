@@ -1,0 +1,6 @@
+{
+  "name": "RepTrack - Gym Weight Tracker & AI Coach",
+  "description": "Professional gym workout log, weight tracking, progressive overload analysis, and AI coach in Arabic and English with cloud backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

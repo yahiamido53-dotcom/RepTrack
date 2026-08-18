@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, preferred workout units and gym preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "preferredUnit": { "type": "string", "enum": ["kg", "lbs"] },
+        "defaultRestTime": { "type": "number" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid"]
+    },
+    "Exercise": {
+      "title": "Exercise",
+      "description": "Exercise catalog item, custom gym machines and personal records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "muscleGroup": { "type": "string" },
+        "equipment": { "type": "string" },
+        "isCustom": { "type": "boolean" },
+        "lastUsedWeight": { "type": "number" },
+        "lastUsedReps": { "type": "number" },
+        "lastUsedDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "nameAr", "muscleGroup", "equipment"]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "Completed or active workout log with exercises, sets, weights and volume.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "durationSeconds": { "type": "number" },
+        "totalVolume": { "type": "number" },
+        "totalSets": { "type": "number" },
+        "totalReps": { "type": "number" },
+        "musclesTrained": { "type": "array" },
+        "prBrokenCount": { "type": "number" },
+        "unit": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "exercises": { "type": "array" }
+      },
+      "required": ["id", "userId", "title", "date"]
+    },
+    "AIProgressionAnalysis": {
+      "title": "AIProgressionAnalysis",
+      "description": "AI-generated progressive overload and strength analysis report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "overloadStatus": { "type": "string" },
+        "overloadScore": { "type": "number" },
+        "totalWorkoutsAnalyzed": { "type": "number" },
+        "totalVolumeMonth": { "type": "number" },
+        "keyStrengths": { "type": "array" },
+        "plateauWarnings": { "type": "array" },
+        "progressiveTargets": { "type": "array" },
+        "coachSummaryAr": { "type": "string" },
+        "coachSummaryEn": { "type": "string" },
+        "recoveryAdviceAr": { "type": "string" },
+        "recoveryAdviceEn": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "overloadStatus", "overloadScore"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user settings, preferences, and profile data."
+    },
+    "/exercises/{exerciseId}": {
+      "schema": "Exercise",
+      "description": "Stores custom exercise shapes and user-specific exercise metadata."
+    },
+    "/workouts/{workoutId}": {
+      "schema": "Workout",
+      "description": "Stores full workout session logs, weights, reps, and sets."
+    },
+    "/analyses/{analysisId}": {
+      "schema": "AIProgressionAnalysis",
+      "description": "Stores AI Coach progressive overload assessments."
+    }
+  }
+}

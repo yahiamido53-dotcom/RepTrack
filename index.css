@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-volt: #DFFF00;
+    --color-volt-hover: #cbff00;
+    --color-bento-bg: #0A0A0A;
+    --color-bento-card: #111111;
+    --color-bento-subcard: #1A1A1A;
+    --color-bento-border: #222222;
+    --color-bento-border-bright: #333333;
+  }
+}
+
+.bg-bento-dark {
+  background-color: #0A0A0A;
+}
+
+.bg-bento-card {
+  background-color: #111111;
+}
+
+.bg-bento-subcard {
+  background-color: #1A1A1A;
+}
+
+.border-bento {
+  border-color: #222222;
+}
+
+.border-bento-bright {
+  border-color: #333333;
+}
+
+.bg-volt {
+  background-color: #DFFF00;
+}
+
+.text-volt {
+  color: #DFFF00;
+}
+
+.border-volt {
+  border-color: #DFFF00;
+}
+
+.shadow-volt {
+  box-shadow: 0 0 20px rgba(223, 255, 0, 0.25);
+}
+
+.shadow-volt-lg {
+  box-shadow: 0 0 30px rgba(223, 255, 0, 0.4);
+}
+
